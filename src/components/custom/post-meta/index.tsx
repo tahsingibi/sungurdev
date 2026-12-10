@@ -1,18 +1,16 @@
+import { L } from "@/components/custom/localized";
+import { formatDate } from "@/lib/i18n";
+import settings from "@/lib/settings";
+
 export function PostMeta({ date, category }: { date: string; category: string }) {
-  const parsedDate = new Date(date);
-  const formattedDate = Number.isNaN(parsedDate.getTime())
-    ? date
-    : new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(parsedDate);
+  const label = settings.categories[category];
 
   return (
     <span className="post-meta">
-      <time dateTime={date}>{formattedDate}</time>
-      <span className="post-category">{category}</span>
+      <time dateTime={date}>
+        <L en={formatDate(date, "en")} tr={formatDate(date, "tr")} />
+      </time>
+      <L className="post-category" en={label?.en ?? category} tr={label?.tr} />
     </span>
   );
 }

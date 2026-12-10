@@ -1,19 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ThemeToggle } from "@/components/custom/theme-provider/theme-toggle";
+import { L } from "@/components/custom/localized";
+import { LanguageSwitch } from "@/components/custom/localized/language-switch";
 import settings from "@/lib/settings";
-import Nav from "./nav";
+import { Menu } from "./menu";
 
 export default function Header() {
   return (
-    <header className="reference-header">
-      <Link href="/" aria-label="Tahsin Sungur — home">
-        <h1>{settings.name}</h1>
-        <span>{settings.title}</span>
-      </Link>
-      <div className="header-controls">
-        <Nav items={settings.nav} />
-        <ThemeToggle />
+    <>
+      <div className="site-topbar">
+        <Menu items={settings.nav} />
+        <LanguageSwitch />
       </div>
-    </header>
+      <header className="site-header">
+        <Link href={settings.routes.home} className="site-identity" aria-label={`${settings.name} — home`}>
+          <Image
+            className="site-avatar"
+            src={settings.image}
+            alt=""
+            width={56}
+            height={56}
+            sizes="56px"
+            priority
+          />
+          <span>
+            <span className="site-name">{settings.name}</span>
+            <L className="site-role" en={settings.title} tr={settings.tr.title} />
+          </span>
+        </Link>
+      </header>
+    </>
   );
 }

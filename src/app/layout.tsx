@@ -4,13 +4,23 @@ import { ThemeProvider } from "@/components/custom/theme-provider";
 import { WebVitals } from "@/components/custom/web-vitals";
 import { Toaster } from "@/components/ui/sonner";
 import settings from "@/lib/settings";
+import { localeBootstrapScript } from "@/lib/i18n";
 import { themeColors, themeStyles } from "@/lib/theme";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./portfolio.css";
+
+// Inter's variable build keeps every OpenType feature (cv05, cv11, ss03, tnum,
+// zero, case…) that the Google Fonts subset drops.
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
 
 const themeBootstrapScript = `(function(){try{var m=document.cookie.match(/(?:^|; )theme=([^;]*)/);var t=m?decodeURIComponent(m[1]):null;var v=t==="light"||t==="dark"||t==="system"?t:"system";var r=v==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):v;var e=document.documentElement;e.classList.remove("light","dark");e.classList.add(r);e.style.colorScheme=r}catch(e){}})()`;
 
@@ -101,13 +111,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${GeistMono.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <style id="site-theme">{themeStyles}</style>
         <InlineScript html={themeBootstrapScript} />
+        <InlineScript html={localeBootstrapScript} />
       </head>
       <body className="flex min-h-full flex-col bg-background">
         <script

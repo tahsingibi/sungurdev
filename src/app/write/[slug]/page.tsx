@@ -1,5 +1,7 @@
 import { ArticleActions } from "@/components/custom/article-actions";
 import BackButton from "@/components/custom/back-button";
+import { L } from "@/components/custom/localized";
+import { PageTransition } from "@/components/custom/page-transition";
 import { ArticleHeader } from "@/components/custom/page-header";
 import { getPost, getPosts, postToPlainText } from "@/lib/posts";
 import settings from "@/lib/settings";
@@ -81,6 +83,7 @@ export default async function PostPage({ params }: PostPageProps) {
   };
 
   return (
+    <PageTransition>
     <div className="flex flex-col gap-8">
       <script
         type="application/ld+json"
@@ -118,6 +121,7 @@ export default async function PostPage({ params }: PostPageProps) {
           readingMinutes={readingMinutes}
           title={post.title}
           description={post.description}
+          slug={post.slug}
         />
 
         {/*
@@ -137,18 +141,16 @@ export default async function PostPage({ params }: PostPageProps) {
           className="-mx-3 flex flex-col border-t border-border pt-4"
         >
           {[
-            { post: older, label: "older" },
-            { post: newer, label: "newer" },
-          ].map(({ post: neighbour, label }) =>
+            { post: older, label: "older", labelTr: "daha eski" },
+            { post: newer, label: "newer", labelTr: "daha yeni" },
+          ].map(({ post: neighbour, label, labelTr }) =>
             neighbour ? (
               <Link
                 key={label}
                 href={neighbour.path}
                 className="flex flex-col gap-1 rounded-lg px-3 py-3 transition-colors hover:bg-accent"
               >
-                <span className="font-mono text-2xs lowercase text-muted-foreground">
-                  {label}
-                </span>
+                <L className="font-mono text-2xs lowercase text-muted-foreground" en={label} tr={labelTr} />
                 <span className="text-sm leading-snug text-foreground">
                   {neighbour.title}
                 </span>
@@ -158,5 +160,6 @@ export default async function PostPage({ params }: PostPageProps) {
         </nav>
       ) : null}
     </div>
+    </PageTransition>
   );
 }

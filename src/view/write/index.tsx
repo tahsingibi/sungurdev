@@ -5,6 +5,8 @@ import { getPosts } from "@/lib/posts";
 import settings from "@/lib/settings";
 import { Rss } from "lucide-react";
 import Link from "next/link";
+import { L } from "@/components/custom/localized";
+import { PostTitleTransition } from "@/components/custom/page-transition";
 
 /**
  * Yazı arşivi.
@@ -19,15 +21,16 @@ import Link from "next/link";
  */
 export default async function WriteView() {
   const posts = await getPosts();
-  const { heading, description, error } = settings.pages.write;
+  const { heading, description, error, tr } = settings.pages.write;
+  const count = String(posts.length).padStart(2, "0");
 
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        heading={heading}
-        description={description}
+        heading={<L en={heading} tr={tr?.heading} />}
+        description={<L en={description} tr={tr?.description} />}
         // Sayaçlar sitede hep iki hane.
-        meta={`${String(posts.length).padStart(2, "0")} posts`}
+        meta={<L en={`${count} posts`} tr={`${count} yazı`} />}
         action={
           <Link
             href={settings.routes.rss}
@@ -45,7 +48,7 @@ export default async function WriteView() {
             <Row
               key={post.slug}
               href={post.path}
-              title={post.title}
+              title={<PostTitleTransition slug={post.slug}><span>{post.title}</span></PostTitleTransition>}
               subtitle={
                 <span className="flex flex-col gap-2">
                   <PostMeta date={post.publishDate} category={post.category} />
@@ -58,7 +61,7 @@ export default async function WriteView() {
           ))}
         </Rows>
       ) : (
-        <p className="text-sm text-muted-foreground">{error}</p>
+        <L as="p" className="text-sm text-muted-foreground" en={error} tr={tr?.error} />
       )}
     </div>
   );

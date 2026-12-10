@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/custom/page-transition";
 import type { Metadata } from "next";
 import settings from "@/lib/settings";
 import WriteView from "@/view/write";
@@ -5,7 +6,7 @@ import WriteView from "@/view/write";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = {
-  title: settings.home.blog.heading,
+  title: "Blog",
   description: settings.pages.write.description,
   alternates: {
     canonical: settings.routes.write,
@@ -14,5 +15,9 @@ export const metadata: Metadata = {
 };
 
 export default function WritePage() {
-  return <WriteView />;
+  return (
+    <PageTransition>
+      <WriteView />
+    </PageTransition>
+  );
 }

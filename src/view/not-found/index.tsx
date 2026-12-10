@@ -1,5 +1,6 @@
 import settings from "@/lib/settings";
 import Link from "next/link";
+import { L } from "@/components/custom/localized";
 import { NotFoundTerminal } from "./terminal";
 
 /**
@@ -36,7 +37,7 @@ export default function NotFoundView() {
               href={item.path}
               className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              {item.name}
+              <L en={item.name} tr={item.tr?.name} />
             </Link>
           ))}
         </nav>

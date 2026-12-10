@@ -1,3 +1,4 @@
+import { PageTransition } from "@/components/custom/page-transition";
 import type { Metadata } from "next";
 import settings from "@/lib/settings";
 import WorksView from "@/view/works";
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <WorksView />;
+  return (
+    <PageTransition>
+      <WorksView />
+    </PageTransition>
+  );
 }

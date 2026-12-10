@@ -1,3 +1,4 @@
+import { L } from "@/components/custom/localized";
 import { ThemeToggle } from "@/components/custom/theme-provider/theme-toggle";
 import settings from "@/lib/settings";
 import Link from "next/link";
@@ -59,7 +60,7 @@ export default function Footer() {
           <span className="text-sm font-medium text-foreground">
             {url.replace(/^https?:\/\/|\/$/g, "")}
           </span>
-          <span className="text-xs text-muted-foreground">{tagline}</span>
+          <L className="text-xs text-muted-foreground" en={tagline} tr={settings.tr.tagline} />
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5">

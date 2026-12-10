@@ -31,7 +31,7 @@
   --text-2xl--line-height: 2.125rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-pixel: var(--font-geist-mono);
   --font-heading: var(--font-sans);
@@ -217,6 +217,16 @@
     cursor: pointer;
   }
   html {
+    /*
+     * Inter features, site-wide:
+     *   cv05  lowercase l with a tail (l, I and 1 stay distinct)
+     *   cv11  single-storey a
+     *   ss03  round quotes and commas
+     *   calt  contextual alternates: "->" renders as an arrow
+     * Numbers opt into tnum/zero with `.tnum`; uppercase labels use `case`.
+     */
+    font-feature-settings: "cv05", "cv11", "ss03", "calt";
+    font-optical-sizing: auto;
     /* 100vw in divider-screen ignores the scrollbar gutter, so it overshoots the viewport by its width; clip it here instead of dropping the technique. */
     @apply font-sans overflow-x-hidden scroll-smooth;
     /* Reserves the scrollbar's width permanently so Radix's scroll-lock (which hides the scrollbar while a dropdown/dialog is open) doesn't reflow the layout. */
@@ -319,7 +329,7 @@
   }
 }
 
-.tnum { font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: tabular-nums slashed-zero; }
 
 /* ===========================================================================
  * İNCE KAYDIRMA ÇUBUĞU
@@ -442,4 +452,13 @@
 @keyframes scroll-overlay-out {
   from { opacity: 1; }
   to { opacity: 0; }
+}
+
+/*
+ * Every translated string is rendered once per language (see lib/i18n.ts);
+ * only the copy matching <html lang> is shown.
+ */
+html:not([lang="tr"]) [data-locale="tr"],
+html[lang="tr"] [data-locale="en"] {
+  display: none !important;
 }

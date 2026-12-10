@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { L } from "@/components/custom/localized";
+import { PostTitleTransition } from "@/components/custom/page-transition";
+import settings from "@/lib/settings";
 
 /**
  * Liste sayfalarının künyesi — /write, /works.
@@ -18,10 +21,10 @@ export function PageHeader({
   meta,
   action,
 }: {
-  heading: string;
-  description: string;
+  heading: ReactNode;
+  description: ReactNode;
   /** Sayaç — "05 posts" gibi. */
-  meta?: string;
+  meta?: ReactNode;
   action?: ReactNode;
 }) {
   return (
@@ -58,7 +61,10 @@ export function ArticleHeader({
   readingMinutes,
   title,
   description,
+  slug,
 }: {
+  /** Pairs the heading with the same post title in the lists, so it morphs into place. */
+  slug?: string;
   category?: string;
   /** ISO tarih — `<time>` etiketine de aynısı gidiyor. */
   date: string;
@@ -75,7 +81,7 @@ export function ArticleHeader({
       <div className="flex flex-wrap items-baseline gap-x-2.5 font-mono text-2xs text-muted-foreground">
         {category ? (
           <>
-            <span className="lowercase">{category}</span>
+            <L className="lowercase" en={category} tr={settings.categories[category]?.tr} />
             <span aria-hidden className="text-border">
               ·
             </span>
@@ -87,12 +93,20 @@ export function ArticleHeader({
         <span aria-hidden className="text-border">
           ·
         </span>
-        <span className="tnum">{readingMinutes} min read</span>
+        <L className="tnum" en={`${readingMinutes} min read`} tr={`${readingMinutes} dk okuma`} />
       </div>
 
-      <h1 className="text-2xl leading-snug font-medium tracking-tight text-balance text-foreground">
-        {title}
-      </h1>
+      {slug ? (
+        <PostTitleTransition slug={slug}>
+          <h1 className="text-2xl leading-snug font-medium tracking-tight text-balance text-foreground">
+            {title}
+          </h1>
+        </PostTitleTransition>
+      ) : (
+        <h1 className="text-2xl leading-snug font-medium tracking-tight text-balance text-foreground">
+          {title}
+        </h1>
+      )}
 
       {description ? (
         <p className="text-sm leading-relaxed text-muted-foreground">

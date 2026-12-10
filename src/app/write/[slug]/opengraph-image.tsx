@@ -42,6 +42,41 @@ function formatDate(value?: string) {
   }).format(date);
 }
 
+/** Text width inside the card: 1200 − 2×48 outer padding − 2×64 card padding. */
+const TEXT_WIDTH = 976;
+
+/** Lines a title needs at a font size; greedy word wrap with Geist's average glyph width. */
+function estimateLines(text: string, fontSize: number) {
+  const perLine = Math.floor(TEXT_WIDTH / (fontSize * 0.54));
+  let lines = 1;
+  let used = 0;
+  for (const word of text.split(/\s+/)) {
+    const width = used ? used + 1 + word.length : word.length;
+    if (width > perLine && used) {
+      lines += 1;
+      used = word.length;
+    } else {
+      used = width;
+    }
+  }
+  return lines;
+}
+
+/**
+ * The card's inner height is ~404px: the header and footer rows take ~135px,
+ * a two-line description ~108px, which leaves ~160px for the title. So:
+ * 78px only for one-line titles, otherwise the largest size that fits two
+ * lines. A title that still needs three lines drops the description instead
+ * of running into it.
+ */
+function titleLayout(title: string) {
+  if (estimateLines(title, 78) === 1) return { fontSize: 78, showDescription: true };
+  for (const fontSize of [66, 56, 48]) {
+    if (estimateLines(title, fontSize) <= 2) return { fontSize, showDescription: true };
+  }
+  return { fontSize: estimateLines(title, 56) <= 3 ? 56 : 48, showDescription: false };
+}
+
 export async function generateStaticParams() {
   return (await getPosts()).map(({ slug }) => ({ slug }));
 }
@@ -66,12 +101,13 @@ export default async function PostOpenGraphImage({
    * Punto başlık uzunluğuna göre iniyor: sabit bıraksak uzun başlıklar
    * kartı taşırıyor, kısa olanlar da kaybolmuş görünüyordu.
    */
-  const titleSize = title.length > 60 ? 54 : title.length > 38 ? 66 : 78;
+  const { fontSize: titleSize, showDescription } = titleLayout(title);
 
-  /* Açıklama iki satırı geçmesin: altındaki künye satırı aşağı itiliyordu. */
-  const description =
-    post?.description && post.description.length > 130
-      ? `${post.description.slice(0, 127).trimEnd()}…`
+  /* Açıklama iki satırı geçmesin (30px’te satır başına ~60 karakter). */
+  const description = !showDescription
+    ? undefined
+    : post?.description && post.description.length > 110
+      ? `${post.description.slice(0, 107).trimEnd()}…`
       : post?.description;
 
   return createOpenGraphImage(
@@ -114,6 +150,7 @@ export default async function PostOpenGraphImage({
             style={{
               display: "flex",
               marginTop: "auto",
+              flexShrink: 0,
               fontSize: titleSize,
               fontWeight: 500,
               lineHeight: 1.15,
@@ -128,6 +165,8 @@ export default async function PostOpenGraphImage({
             <div
               style={{
                 marginTop: 24,
+                flexShrink: 0,
+                display: "flex",
                 fontSize: 30,
                 lineHeight: 1.4,
                 color: DIM,

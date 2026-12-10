@@ -1,9 +1,12 @@
+import type { Localized } from "@/lib/i18n";
+
 export interface NavigationItem {
   id: number;
   name: string;
   description?: string;
   path: string;
   icon: string;
+  tr?: { name: string; description?: string };
 }
 
 export interface SocialLink {
@@ -30,12 +33,15 @@ export interface Project {
   repo?: string;
   tech: string;
   year?: string | number;
+  tr?: { explain?: string };
 }
 
 export interface Experience {
   id: number;
   image?: string;
   icon?: string;
+  /** Square logo shown on a dark tile. */
+  logo?: string;
   name: string;
   title: string;
   year: string;
@@ -43,6 +49,7 @@ export interface Experience {
   path: string;
   description: string;
   projects: Project[];
+  tr?: { title: string; description: string };
 }
 
 export interface StackCategory {
@@ -56,6 +63,7 @@ export interface PageSettings {
   description: string;
   error?: string;
   path: string;
+  tr?: { heading: string; description: string; error?: string };
 }
 
 export interface SeoSettings {
@@ -82,22 +90,48 @@ export interface GalleryPhoto {
   id: string;
   name: string;
   src: string;
+  tr?: { name: string };
+}
+
+/** Home page copy; one full set per language. */
+export interface HomeCopy {
+  /** Text before the company chip. */
+  greeting: string;
+  /** Text right after the company chip (Turkish needs a suffix here). */
+  afterCompany: string;
+  projectsIntroduction: string;
+  and: string;
+  afterProjects: string;
+  closing: string;
+  personal: string;
+  status: string;
+  email: string;
+  resume: string;
+  activity: string;
+  /** `{count}` is replaced with the number. */
+  contributions: string;
+  less: string;
+  more: string;
+  experience: string;
+  allExperience: string;
+  now: string;
+  projects: string;
+  moreProjects: string;
+  writing: string;
+  allPosts: string;
+  year: string;
+  date: string;
+  title: string;
 }
 
 export interface HomeContent {
-  about: {
-    heading: string;
-    introduction: string;
-    companyId: number;
-    projectsIntroduction: string;
-    projectIds: string[];
-    closing: string;
-    personal: string;
-  };
-  experience: { heading: string };
-  projects: { heading: string; ids: string[]; moreLabel: string };
-  blog: { heading: string; limit: number; moreLabel: string };
-  contact: { heading: string; introduction: string; emailLabel: string };
+  companyId: number;
+  /** Projects mentioned inline in the introduction. */
+  introProjectIds: string[];
+  /** Project cards. */
+  projectIds: string[];
+  postLimit: number;
+  copy: Localized<HomeCopy>;
 }
 
 export interface Settings {
@@ -113,6 +147,9 @@ export interface Settings {
   about: string;
   /** Altbilgide ve OG kartında görünen tek satırlık tanım. */
   tagline: string;
+  tr: { title: string; tagline: string };
+  /** Blog category labels. */
+  categories: Record<string, Localized>;
   /** Şehir/ülke — künyede ve OG kartında kullanılıyor. */
   location: string;
   currentCompany?: string;

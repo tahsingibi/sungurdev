@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/custom/page-header";
 import { Row, RowMedia, Rows, Section } from "@/components/custom/section";
 import settings from "@/lib/settings";
 import Link from "next/link";
+import { L } from "@/components/custom/localized";
 
 /**
  * Deneyim dökümü.
@@ -15,14 +16,15 @@ import Link from "next/link";
  */
 export default function WorksView() {
   const { experience, pages } = settings;
-  const { heading, description } = pages.works;
+  const { heading, description, tr } = pages.works;
+  const roles = String(experience.length).padStart(2, "0");
 
   return (
     <div className="flex flex-col gap-10">
       <PageHeader
-        heading={heading}
-        description={description}
-        meta={`${String(experience.length).padStart(2, "0")} roles`}
+        heading={<L en={heading} tr={tr?.heading} />}
+        description={<L en={description} tr={tr?.description} />}
+        meta={<L en={`${roles} roles`} tr={`${roles} rol`} />}
       />
 
       {experience.map((item) => {
@@ -33,19 +35,21 @@ export default function WorksView() {
             key={item.id}
             id={anchor}
             title={item.name}
-            meta={item.year}
+            meta={item.year.includes("Present") ? <L en={item.year} tr={item.year.replace("Present", "Şimdi")} /> : item.year}
             className="scroll-mt-8"
           >
             <p className="font-mono text-2xs lowercase text-muted-foreground">
-              {item.title}
+              <L en={item.title} tr={item.tr?.title} />
               {item.projects.length ? (
                 <>
                   <span aria-hidden className="text-border">
                     {" · "}
                   </span>
-                  <span className="tnum">
-                    {String(item.projects.length).padStart(2, "0")} shipped
-                  </span>
+                  <L
+                    className="tnum"
+                    en={`${String(item.projects.length).padStart(2, "0")} shipped`}
+                    tr={`${String(item.projects.length).padStart(2, "0")} proje`}
+                  />
                 </>
               ) : null}
             </p>
@@ -54,10 +58,16 @@ export default function WorksView() {
               Anlatı sans ve gövde puntosunda: bunlar sayfanın en uzun
               blokları, mono'da okuma hızını düşürüyor.
             */}
-            <div
-              dangerouslySetInnerHTML={{ __html: item.description }}
-              className="mt-2 text-sm leading-loose text-muted-foreground [&_.mark]:text-foreground [&_a:hover]:decoration-current [&_a]:text-foreground [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_li+li]:mt-1.5 [&_li]:pl-1 [&_p+p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-border"
-            />
+            {(["en", "tr"] as const).map((locale) => (
+              <div
+                key={locale}
+                lang={locale}
+                data-locale={item.tr ? locale : undefined}
+                hidden={locale === "tr" && !item.tr}
+                dangerouslySetInnerHTML={{ __html: locale === "tr" ? item.tr?.description ?? "" : item.description }}
+                className="mt-2 text-sm leading-loose text-muted-foreground [&_.mark]:text-foreground [&_a:hover]:decoration-current [&_a]:text-foreground [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_li+li]:mt-1.5 [&_li]:pl-1 [&_p+p]:mt-3 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:marker:text-border"
+              />
+            ))}
 
             {item.projects.length ? (
               <Rows>
