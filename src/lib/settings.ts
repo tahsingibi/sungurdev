@@ -89,6 +89,17 @@ const projects: Record<string, Project> = {
     repo: "https://github.com/tahsingibi/hal",
     year: 2026,
   },
+  bmate: {
+    id: "bmate",
+    name: "BMate",
+    explain: "Monitor and control Blackmagic Camera on your iPhone from your Mac.",
+    tech: "Swift, SwiftUI, SRT",
+    icon: "camera",
+    logo: { src: "/images/bmate.webp" },
+    live: "https://bmate.sungur.dev/",
+    repo: "https://github.com/tahsingibi/bmate",
+    year: 2026,
+  },
   ikra: {
     id: "ikra",
     name: "İKRA",
@@ -227,6 +238,7 @@ const experience = [
     description:
       "<p>Sometime around 2018 or a bit earlier, I started developing using HTML/CSS and WordPress, which I continued as a side job until 2022. Regardless of my main occupation, I persisted in constantly improving my coding skills. In 2022, I decided to make coding my primary occupation and began enhancing my expertise in React/Next.js. Before venturing into a freelance frontend developer career, I delivered numerous WordPress products and released a couple of WordPress themes. Some of the projects I worked on during my freelance period include:</p>",
     projects: [
+      projects.bmate,
       projects.hal,
       projects.ikra,
       projects.adbroom,
@@ -413,6 +425,7 @@ const settings: Settings = {
   projects,
   experience,
   work: [
+    projects["bmate"],
     projects["hal"],
     projects["ikra"],
     projects["adbroom"],
@@ -450,7 +463,7 @@ const settings: Settings = {
     experience: { heading: "Experience" },
     projects: {
       heading: "Projects",
-      ids: ["hal", "adbroom", "ikra", "orbitcast", "vardiya", "mailsender"],
+      ids: ["bmate", "hal", "adbroom", "ikra", "orbitcast", "vardiya"],
       moreLabel: "More on GitHub →",
     },
     blog: { heading: "Blog", limit: 4, moreLabel: "More blog posts..." },

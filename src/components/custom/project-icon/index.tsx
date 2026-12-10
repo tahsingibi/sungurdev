@@ -1,4 +1,4 @@
-import { BookOpen, Code2, Gamepad2, Radio, Sparkles, Terminal, Tv } from "lucide-react";
+import { BookOpen, Camera, Code2, Gamepad2, Radio, Sparkles, Terminal, Tv } from "lucide-react";
 import Image from "next/image";
 import type { ProjectLogo } from "@/types/settings";
 
@@ -10,6 +10,7 @@ const icons = {
   radio: Radio,
   gamepad: Gamepad2,
   terminal: Terminal,
+  camera: Camera,
 };
 
 export function ProjectIcon({ name, logo, size = 23 }: { name?: string; logo?: ProjectLogo; size?: number }) {
