@@ -1,6 +1,6 @@
 import { getPost, getPosts } from "@/lib/posts";
 import settings from "@/lib/settings";
-import { themeSrgb } from "@/lib/theme";
+import { themeColors } from "@/lib/theme";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { createOpenGraphImage } from "@/lib/opengraph";
@@ -21,7 +21,7 @@ export const dynamicParams = false;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const colors = themeSrgb.dark;
+const colors = themeColors.dark;
 const BG = colors.background;
 const CARD = colors.card;
 const LINE = colors.border;

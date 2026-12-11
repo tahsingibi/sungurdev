@@ -163,7 +163,7 @@ const components: MDXComponents = {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-current"
+      className="text-link underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current"
     >
       {children}
     </a>

@@ -17,7 +17,7 @@
  * sunucu paketine de girer, orada hiç çalışmayacak bir kod için yer kaplardı.
  */
 import type { SupportedLanguage } from "@/lib/highlighter-langs";
-import { themeSrgb } from "@/lib/theme";
+import { themeColors } from "@/lib/theme";
 import type { ThemeRegistration } from "shiki";
 import bash from "@shikijs/langs/bash";
 import bat from "@shikijs/langs/bat";
@@ -34,7 +34,7 @@ import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 let highlighterPromise: Promise<HighlighterCore> | null = null;
 
 function codeTheme(mode: "light" | "dark"): ThemeRegistration {
-  const colors = themeSrgb[mode];
+  const colors = themeColors[mode];
   return {
     name: `sungur-${mode}`,
     type: mode,

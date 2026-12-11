@@ -1,4 +1,4 @@
-/* Narrow single-column layout; all colors come from lib/theme.ts (night palette). */
+/* Narrow single-column layout using the shared theme colors. */
 body { font-size: 15px; line-height: 1.6; letter-spacing: -0.006em; color: var(--body-foreground); }
 ::selection { background: var(--selection-background); color: var(--selection-foreground); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
@@ -31,7 +31,7 @@ html[lang="tr"] .lang-switch [data-lang="tr"] { background: var(--background); c
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-label { font-size: 11.5px; font-weight: 500; letter-spacing: .09em; text-transform: uppercase; font-feature-settings: "case", "cv05", "cv11"; color: var(--muted-foreground); }
 .section-more { font-size: 13px; color: var(--muted-foreground); transition: color .15s; }
-.section-more:hover { color: var(--foreground); }
+.section-more:hover { color: var(--link); }
 
 /* ---------- intro ---------- */
 .home-lead { font-size: 19px; line-height: 1.62; letter-spacing: -0.017em; font-weight: 420; color: var(--foreground); text-wrap: pretty; }
@@ -50,8 +50,8 @@ html[lang="tr"] .lang-switch [data-lang="tr"] { background: var(--background); c
 .home-status-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; background: var(--success); opacity: .25; animation: status-pulse 2.2s ease-out infinite; }
 @keyframes status-pulse { from { transform: scale(.6); opacity: .4; } to { transform: scale(1.8); opacity: 0; } }
 .home-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 20px; font-size: 14.5px; }
-.home-links a { color: var(--copy-foreground); text-decoration: underline; text-decoration-color: var(--decoration); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
-.home-links a:hover { color: var(--foreground); text-decoration-color: currentColor; }
+.home-links a { color: var(--link); text-decoration: underline; text-decoration-color: var(--decoration); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color .15s; }
+.home-links a:hover { text-decoration-color: currentColor; }
 .home-links-sep { color: var(--subtle-foreground); }
 
 /* ---------- gallery ---------- */
@@ -116,7 +116,7 @@ html[lang="tr"] .lang-switch [data-lang="tr"] { background: var(--background); c
 .post-table-year { width: 72px; color: var(--muted-foreground); }
 .post-table-date { width: 80px; font-size: 13.5px; color: var(--muted-foreground); }
 .post-table-title a { color: var(--foreground); letter-spacing: -0.011em; text-wrap: pretty; }
-.post-table-title a:hover { text-decoration: underline; text-decoration-color: var(--decoration); text-underline-offset: 3px; }
+.post-table-title a:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .post-table-cat { padding-left: 16px; text-align: right; white-space: nowrap; font-size: 12.5px; color: var(--subtle-foreground); }
 .post-lang-tag { margin-left: 6px; padding: 1px 4px; border: 1px solid var(--border); border-radius: 4px; font-size: 10px; font-weight: 600; letter-spacing: .06em; color: var(--subtle-foreground); vertical-align: 2px; }
 

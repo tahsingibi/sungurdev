@@ -126,7 +126,7 @@ const projects: Record<string, Project> = {
     tr: { explain: "Android TV’ni Mac’ten temizle." },
     tech: "Swift, SwiftUI, ADB",
     icon: "tv",
-    logo: { src: "/images/adbroom.webp" },
+    logo: { src: "/images/adbroom-icon.webp" },
     live: "https://adbroom.sungur.dev/",
     repo: "https://github.com/tahsingibi/adbroom",
     year: 2026,
@@ -297,10 +297,10 @@ const settings: Settings = {
   keywords: ["tahsin", "sungur", "frontend", "developer", "izmir", "react"],
   hiring: true,
   resume: "/doc/TahsinSUNGUR_10_2025.pdf",
-  tagline: "a frontend developer's notebook and workshop.",
+  tagline: "a developer's notebook and workshop.",
   tr: {
     title: "Frontend Geliştirici",
-    tagline: "bir frontend geliştiricinin defteri ve atölyesi.",
+    tagline: "bir geliştiricinin defteri ve atölyesi.",
   },
   categories: {
     Project: { en: "Project", tr: "Proje" },
